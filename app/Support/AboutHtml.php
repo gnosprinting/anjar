@@ -21,6 +21,10 @@ class AboutHtml
             return '';
         }
 
+        if (! class_exists(DOMDocument::class)) {
+            return self::sanitizeWithoutDom($html);
+        }
+
         $document = new DOMDocument('1.0', 'UTF-8');
         $previousSetting = libxml_use_internal_errors(true);
 
@@ -113,5 +117,25 @@ class AboutHtml
     private static function escapeBareAmpersands(string $html): string
     {
         return preg_replace('/&(?!#?[a-z0-9]+;)/i', '&amp;', $html) ?? $html;
+    }
+
+    public static function sanitizeWithoutDom(string $html): string
+    {
+        $withoutDangerousBlocks = preg_replace(
+            '/<(script|style|iframe|object|svg|math)\b[^>]*>.*?<\/\1>/is',
+            '',
+            $html
+        ) ?? $html;
+
+        $allowed = '<'.implode('><', self::ALLOWED_TAGS).'>';
+        $stripped = strip_tags($withoutDangerousBlocks, $allowed);
+
+        $cleaned = preg_replace_callback(
+            '/<(\/?)([a-z0-9]+)\b[^>]*>/i',
+            static fn (array $matches): string => '<'.$matches[1].strtolower($matches[2]).'>',
+            $stripped
+        ) ?? $stripped;
+
+        return trim($cleaned);
     }
 }

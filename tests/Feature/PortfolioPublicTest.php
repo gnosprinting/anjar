@@ -6,6 +6,7 @@ use App\Models\ContactMessage;
 use App\Models\Experience;
 use App\Models\ProfileSetting;
 use App\Models\Project;
+use App\Support\AboutHtml;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -128,5 +129,8 @@ class PortfolioPublicTest extends TestCase
             ->assertOk()
             ->assertSee('<strong>Digital Product Manager</strong>', false)
             ->assertDontSee('<script>alert(1)</script>', false);
+
+        $fallback = AboutHtml::sanitizeWithoutDom('<p onclick="alert(1)">Saya <strong>COO</strong>.</p><script>alert(2)</script><img src=x onerror=alert(3)>');
+        $this->assertSame('<p>Saya <strong>COO</strong>.</p>', $fallback);
     }
 }
