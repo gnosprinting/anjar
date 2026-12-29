@@ -134,34 +134,7 @@ document.querySelectorAll('.avatar-image, .project-cover img, .upload-thumb').fo
 const contactForm = document.querySelector('.contact-form');
 contactForm?.querySelector('[name="website"]')?.setAttribute('tabindex', '-1');
 
-// Interactive Black & Purple Shadow Dragon mascot
-const dragonPerch = document.querySelector('.dragon-perch');
-const dragonButton = dragonPerch?.querySelector('.dragon-companion');
-const dragonBubbleText = dragonPerch?.querySelector('.dragon-bubble-text');
-
-if (dragonPerch && dragonButton && dragonBubbleText) {
-    const messages = [
-        'Ready to build something epic?',
-        'Shadow Dragon guards Teknobara!',
-        'Explore the projects below ↓',
-        'Need a digital product? Say hi!',
-    ];
-    let msgIndex = 0;
-    let roarTimer = null;
-    let bubbleTimer = null;
-
-    dragonButton.addEventListener('click', () => {
-        msgIndex = (msgIndex + 1) % messages.length;
-        dragonBubbleText.textContent = messages[msgIndex];
-
-        dragonButton.classList.remove('is-roaring');
-        void dragonButton.offsetWidth;
-        dragonButton.classList.add('is-roaring');
-        dragonPerch.classList.add('is-bubble-open');
-
-        clearTimeout(roarTimer);
-        clearTimeout(bubbleTimer);
-        roarTimer = window.setTimeout(() => dragonButton.classList.remove('is-roaring'), 950);
-        bubbleTimer = window.setTimeout(() => dragonPerch.classList.remove('is-bubble-open'), 3200);
-    });
+// Lazy-load 3D WebGL Black & Purple Feathered Dragon only on pages with the stage
+if (document.getElementById('dragon-3d-canvas')) {
+    import('./dragon3d.js').then(({ initDragon3D }) => initDragon3D());
 }
