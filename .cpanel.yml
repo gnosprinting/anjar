@@ -2,13 +2,15 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/teknoba1/anjar.teknobara.co.id/
-    - /bin/mkdir -p ${DEPLOYPATH}bootstrap ${DEPLOYPATH}public ${DEPLOYPATH}storage/framework/views
+    - /bin/mkdir -p ${DEPLOYPATH}bootstrap/cache ${DEPLOYPATH}public ${DEPLOYPATH}storage/app/public ${DEPLOYPATH}storage/framework/cache/data ${DEPLOYPATH}storage/framework/sessions ${DEPLOYPATH}storage/framework/views ${DEPLOYPATH}storage/logs
     - /bin/cp -Rf app config database resources routes $DEPLOYPATH
     - /bin/cp -f bootstrap/app.php bootstrap/providers.php ${DEPLOYPATH}bootstrap/
     - /bin/cp -f artisan composer.json composer.lock package.json package-lock.json vite.config.js $DEPLOYPATH
     - /bin/rm -rf ${DEPLOYPATH}public/build
     - /bin/cp -Rf public/build ${DEPLOYPATH}public/
-    - /bin/cp -f public/index.php public/robots.txt ${DEPLOYPATH}public/
+    - /bin/cp -f public/index.php public/robots.txt public/favicon.ico ${DEPLOYPATH}public/
+    - /bin/test -f ${DEPLOYPATH}public/.htaccess || /bin/cp -f public/.htaccess ${DEPLOYPATH}public/.htaccess
+    - /bin/ln -sfn ../storage/app/public ${DEPLOYPATH}public/storage
     - /bin/rm -f ${DEPLOYPATH}resources/views/welcome.blade.php
     - /bin/rm -rf ${DEPLOYPATH}storage/framework/views
     - /bin/mkdir -p ${DEPLOYPATH}storage/framework/views
