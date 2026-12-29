@@ -21,11 +21,13 @@
         @csrf
         @if($editing) @method('put') @endif
         <div class="form-grid">
-            <label>Nama kategori
+            <label>
+                <span class="label-text">Nama kategori</span>
                 <input name="name" value="{{ old('name', $category->name) }}" maxlength="120" required>
                 @error('name')<small class="field-error">{{ $message }}</small>@enderror
             </label>
-            <label>Urutan tampilan
+            <label>
+                <span class="label-text">Urutan tampilan</span>
                 <input name="sort_order" type="number" min="0" max="9999" value="{{ old('sort_order', $category->sort_order ?? 0) }}" required>
                 @error('sort_order')<small class="field-error">{{ $message }}</small>@enderror
             </label>

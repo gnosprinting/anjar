@@ -20,26 +20,43 @@
         <div class="table-responsive">
             <table class="table portfolio-table">
                 <thead>
-                    <tr><th>Keahlian</th><th>Kategori</th><th>Level</th><th>Status</th><th>Aksi</th></tr>
+                    <tr>
+                        <th>Keahlian</th>
+                        <th class="col-hide-mobile">Kategori</th>
+                        <th>Level</th>
+                        <th class="col-hide-mobile">Status</th>
+                        <th>Aksi</th>
+                    </tr>
                 </thead>
                 <tbody>
                     @forelse($skills as $skill)
                         <tr>
-                            <td><strong>{{ $skill->name }}</strong><small>Urutan {{ $skill->sort_order }}</small></td>
-                            <td>{{ $skill->category?->name ?? 'Tanpa kategori' }}</td>
+                            <td>
+                                <strong>{{ $skill->name }}</strong>
+                                <small>Urutan {{ $skill->sort_order }}</small>
+                            </td>
+                            <td class="col-hide-mobile">{{ $skill->category?->name ?? 'Tanpa kategori' }}</td>
                             <td>{{ $skill->proficiency }}%</td>
-                            <td><span class="status-badge {{ $skill->is_visible ? 'published' : 'draft' }}">{{ $skill->is_visible ? 'Tampil' : 'Disembunyikan' }}</span></td>
+                            <td class="col-hide-mobile">
+                                <span class="status-badge {{ $skill->is_visible ? 'published' : 'draft' }}">{{ $skill->is_visible ? 'Tampil' : 'Disembunyikan' }}</span>
+                            </td>
                             <td class="row-actions">
-                                <a class="action-button edit" href="{{ route('admin.skills.edit', $skill) }}" aria-label="Edit {{ $skill->name }}">✎</a>
-                                <form method="post" action="{{ route('admin.skills.destroy', $skill) }}" onsubmit="return confirm('Hapus keahlian {{ $skill->name }}?')">
+                                <a class="action-button edit" href="{{ route('admin.skills.edit', $skill) }}" aria-label="Edit {{ $skill->name }}" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                                </a>
+                                <form method="post" action="{{ route('admin.skills.destroy', $skill) }}" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Hapus keahlian '.$skill->name.'?') }})">
                                     @csrf
                                     @method('delete')
-                                    <button class="action-button delete" type="submit" aria-label="Hapus {{ $skill->name }}">⌫</button>
+                                    <button class="action-button delete" type="submit" aria-label="Hapus {{ $skill->name }}" title="Hapus">
+                                        <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                                    </button>
                                 </form>
                             </td>
                         </tr>
                     @empty
-                        <tr><td class="empty-table" colspan="5">Belum ada keahlian yang disimpan.</td></tr>
+                        <tr>
+                            <td class="empty-table" colspan="5">Belum ada keahlian yang disimpan.</td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Project;
+use App\Support\ImageOptimizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -28,7 +29,9 @@ class ProjectController extends Controller
         $data['is_published'] = $request->boolean('is_published');
         $data['slug'] = Project::uniqueSlug($data['title']);
         $data['tech_stack'] = $this->stack($data['tech_stack'] ?? '');
-        $data['cover_image'] = $request->file('cover_image')?->store('projects', 'public');
+        $data['cover_image'] = $request->hasFile('cover_image')
+            ? ImageOptimizer::storeOptimized($request->file('cover_image'), 'projects', 1440, 960)
+            : null;
 
         Project::create($data);
 
@@ -48,11 +51,16 @@ class ProjectController extends Controller
         $data['slug'] = Project::uniqueSlug($data['title'], $project->id);
         $data['tech_stack'] = $this->stack($data['tech_stack'] ?? '');
 
-        if ($request->hasFile('cover_image')) {
+        if ($request->boolean('remove_cover_image') && ! $request->hasFile('cover_image')) {
             if ($project->cover_image) {
                 Storage::disk('public')->delete($project->cover_image);
             }
-            $data['cover_image'] = $request->file('cover_image')->store('projects', 'public');
+            $data['cover_image'] = null;
+        } elseif ($request->hasFile('cover_image')) {
+            if ($project->cover_image) {
+                Storage::disk('public')->delete($project->cover_image);
+            }
+            $data['cover_image'] = ImageOptimizer::storeOptimized($request->file('cover_image'), 'projects', 1440, 960);
         }
 
         $project->update($data);

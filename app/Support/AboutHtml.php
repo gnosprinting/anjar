@@ -54,8 +54,11 @@ class AboutHtml
     {
         $content = (string) $content;
 
-        if (! preg_match('/<\/?(?:p|br|strong|b|em|i|u|ul|ol|li)\b/i', $content)) {
-            return '<p>'.nl2br(e($content), false).'</p>';
+        if (! preg_match('/<\/?(?:p|div|h2|h3|br|strong|b|em|i|u|ul|ol|li)\b/i', $content)) {
+            $escaped = e($content);
+            $formatted = preg_replace('/\*\*(.+?)\*\*/s', '<strong>$1</strong>', $escaped) ?? $escaped;
+
+            return '<p>'.nl2br($formatted, false).'</p>';
         }
 
         return self::sanitize($content);

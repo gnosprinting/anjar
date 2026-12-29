@@ -107,12 +107,26 @@ class PortfolioPublicTest extends TestCase
 
     public function test_contact_form_rejects_invalid_email_and_short_message(): void
     {
-        $this->from('/#kontak')->post('/kontak', [
+        $this->from('/')->post('/kontak', [
             'name' => 'Rina',
             'email' => 'bukan-email',
             'message' => 'Pendek',
-        ])->assertSessionHasErrors(['email', 'message']);
+        ])->assertRedirect('/#kontak')->assertSessionHasErrors(['email', 'message']);
 
         $this->assertDatabaseCount('contact_messages', 0);
+    }
+
+    public function test_about_section_renders_inline_markdown_bold_safely(): void
+    {
+        ProfileSetting::create([
+            'full_name' => 'Anjar',
+            'professional_title' => 'Digital Product Manager',
+            'about' => 'Saya adalah **Digital Product Manager** & <script>alert(1)</script> pembelajar.',
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<strong>Digital Product Manager</strong>', false)
+            ->assertDontSee('<script>alert(1)</script>', false);
     }
 }
