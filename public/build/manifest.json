@@ -15,6 +15,50 @@
     "file": "assets/fa-v4compatibility-CErXDOsT.woff2",
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-v4compatibility.woff2"
   },
+  "resources/assets/dragon/belly_color.png": {
+    "file": "assets/belly_color-DDCfMxLM.png",
+    "src": "resources/assets/dragon/belly_color.png"
+  },
+  "resources/assets/dragon/dorsal_color.png": {
+    "file": "assets/dorsal_color-BrN4Kt0L.png",
+    "src": "resources/assets/dragon/dorsal_color.png"
+  },
+  "resources/assets/dragon/dorsal_emissive.png": {
+    "file": "assets/dorsal_emissive-BgWxhCoA.png",
+    "src": "resources/assets/dragon/dorsal_emissive.png"
+  },
+  "resources/assets/dragon/ear_color.png": {
+    "file": "assets/ear_color-DIrNxYk-.png",
+    "src": "resources/assets/dragon/ear_color.png"
+  },
+  "resources/assets/dragon/ear_emissive.png": {
+    "file": "assets/ear_emissive-B94bZBx3.png",
+    "src": "resources/assets/dragon/ear_emissive.png"
+  },
+  "resources/assets/dragon/limb_color.png": {
+    "file": "assets/limb_color-Clkk4yU_.png",
+    "src": "resources/assets/dragon/limb_color.png"
+  },
+  "resources/assets/dragon/limb_emissive.png": {
+    "file": "assets/limb_emissive-3WPO1ZTZ.png",
+    "src": "resources/assets/dragon/limb_emissive.png"
+  },
+  "resources/assets/dragon/tailfin_color.png": {
+    "file": "assets/tailfin_color-Bc8sXuGb.png",
+    "src": "resources/assets/dragon/tailfin_color.png"
+  },
+  "resources/assets/dragon/tailfin_emissive.png": {
+    "file": "assets/tailfin_emissive-D_sUa72x.png",
+    "src": "resources/assets/dragon/tailfin_emissive.png"
+  },
+  "resources/assets/dragon/wing_color.png": {
+    "file": "assets/wing_color-CmxdxcL6.png",
+    "src": "resources/assets/dragon/wing_color.png"
+  },
+  "resources/assets/dragon/wing_emissive.png": {
+    "file": "assets/wing_emissive-CYjGiJTn.png",
+    "src": "resources/assets/dragon/wing_emissive.png"
+  },
   "resources/css/app.css": {
     "file": "assets/app-Bl5hTSDW.css",
     "name": "app",
@@ -31,7 +75,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BXNhQfIm.js",
+    "file": "assets/app-CE2ptGbh.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -40,9 +84,22 @@
     ]
   },
   "resources/js/dragon3d.js": {
-    "file": "assets/dragon3d-C6lmgIsP.js",
+    "file": "assets/dragon3d--yVUmmM-.js",
     "name": "dragon3d",
     "src": "resources/js/dragon3d.js",
-    "isDynamicEntry": true
+    "isDynamicEntry": true,
+    "assets": [
+      "assets/wing_color-CmxdxcL6.png",
+      "assets/wing_emissive-CYjGiJTn.png",
+      "assets/dorsal_color-BrN4Kt0L.png",
+      "assets/dorsal_emissive-BgWxhCoA.png",
+      "assets/limb_color-Clkk4yU_.png",
+      "assets/limb_emissive-3WPO1ZTZ.png",
+      "assets/ear_color-DIrNxYk-.png",
+      "assets/ear_emissive-B94bZBx3.png",
+      "assets/tailfin_color-Bc8sXuGb.png",
+      "assets/tailfin_emissive-D_sUa72x.png",
+      "assets/belly_color-DDCfMxLM.png"
+    ]
   }
 }
