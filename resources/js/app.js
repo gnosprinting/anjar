@@ -134,7 +134,7 @@ document.querySelectorAll('.avatar-image, .project-cover img, .upload-thumb').fo
 const contactForm = document.querySelector('.contact-form');
 contactForm?.querySelector('[name="website"]')?.setAttribute('tabindex', '-1');
 
-// Interactive Kamish pixel dragon mascot
+// Interactive Black & Purple Shadow Dragon mascot
 const dragonPerch = document.querySelector('.dragon-perch');
 const dragonButton = dragonPerch?.querySelector('.dragon-companion');
 const dragonBubbleText = dragonPerch?.querySelector('.dragon-bubble-text');
@@ -142,7 +142,7 @@ const dragonBubbleText = dragonPerch?.querySelector('.dragon-bubble-text');
 if (dragonPerch && dragonButton && dragonBubbleText) {
     const messages = [
         'Ready to build something epic?',
-        'Kamish stands guard for Teknobara!',
+        'Shadow Dragon guards Teknobara!',
         'Explore the projects below ↓',
         'Need a digital product? Say hi!',
     ];
