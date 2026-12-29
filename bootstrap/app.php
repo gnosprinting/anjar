@@ -12,10 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Di belakang proxy (Tailscale Serve / terowongan) pakai header X-Forwarded-*,
-        // supaya URL aset ikut https dan tidak diblokir sebagai mixed content.
+        // Di belakang proxy lokal (Tailscale Serve / loopback reverse proxy) pakai header X-Forwarded-*,
+        // supaya URL aset ikut https tanpa membuka spoofing X-Forwarded-For dari IP publik.
         $middleware->trustProxies(
-            at: '*',
+            at: ['127.0.0.1', '::1'],
             headers: Request::HEADER_X_FORWARDED_FOR
                 | Request::HEADER_X_FORWARDED_HOST
                 | Request::HEADER_X_FORWARDED_PORT
