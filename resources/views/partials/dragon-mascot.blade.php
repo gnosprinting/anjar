@@ -3,7 +3,7 @@
 </div>
 <div class="dragon-hud">
     <div class="dragon-bubble" id="dragon-bubble" role="status" aria-live="polite">
-        <span class="dragon-bubble-text">Shadow Dragon guards Teknobara!</span>
+        <span class="dragon-bubble-text">Eternal Flare guards Teknobara!</span>
     </div>
     <button
         type="button"
