@@ -61,6 +61,7 @@
                         <figure class="profile-visual portrait-frame" data-initials="{{ strtoupper(mb_substr($name, 0, 1)) }}">
                             <img class="avatar-image" src="{{ asset('storage/'.$profile->avatar_path) }}" alt="Portrait of {{ $name }}" fetchpriority="high" decoding="async">
                         </figure>
+                        @include('partials.dragon-mascot')
                     </div>
                 @else
                     <div class="hero-art" aria-hidden="true">
