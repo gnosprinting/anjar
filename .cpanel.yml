@@ -1,0 +1,14 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/anjar.teknobara.co.id
+    - /bin/mkdir -p $DEPLOYPATH/bootstrap $DEPLOYPATH/public $DEPLOYPATH/storage/framework/views
+    - /bin/cp -Rf app config database resources routes $DEPLOYPATH/
+    - /bin/cp -f bootstrap/app.php bootstrap/providers.php $DEPLOYPATH/bootstrap/
+    - /bin/cp -f artisan composer.json composer.lock package.json package-lock.json vite.config.js $DEPLOYPATH/
+    - /bin/rm -rf $DEPLOYPATH/public/build
+    - /bin/cp -Rf public/build $DEPLOYPATH/public/
+    - /bin/cp -f public/index.php public/robots.txt $DEPLOYPATH/public/
+    - /bin/rm -f $DEPLOYPATH/resources/views/welcome.blade.php
+    - /bin/rm -f $DEPLOYPATH/storage/framework/views/*.php
+    - /bin/rm -f $DEPLOYPATH/bootstrap/cache/config.php $DEPLOYPATH/bootstrap/cache/routes-*.php $DEPLOYPATH/bootstrap/cache/events.php
