@@ -73,8 +73,6 @@ const FIRE_FRAG = `
     float alpha = clamp(baseFade * topFade * tongue * rim * uOpacity, 0.0, 1.0);
     if (alpha < 0.025) discard;
 
-    // Eternal Flare fiery palette tuned to pop richly over both light hero & dark portrait:
-    // deep royal violet outer tongues -> blazing crimson-orange fire -> golden yellow -> hot white-gold core!
     float heat = clamp(n * 0.72 + (1.0 - h) * 0.34 + uCore * 0.38 - (1.0 - ndv) * 0.24, 0.0, 1.0);
     vec3 cPurple = vec3(0.46, 0.08, 0.88);
     vec3 cCrims  = vec3(0.92, 0.14, 0.06);
@@ -109,8 +107,6 @@ function createSoftSparkTexture() {
 
 /**
  * Multi-layer volumetric Eternal Flare roaring fire breath + 220 fiery & purple embers.
- * Uses NormalBlending on outer purple/orange shells so the flame reads boldly even against
- * the light white-lavender Hero background!
  */
 function createEternalFlareSystem(sparkTex) {
     const fireGroup = new THREE.Group();
@@ -146,9 +142,9 @@ function createEternalFlareSystem(sparkTex) {
     };
 
     const flameLayers = [
-        makeFlamePlume(0.11, 0.58, 0.84, 3.15, 0.0, 0.66, 0.78, THREE.NormalBlending),
-        makeFlamePlume(0.085, 0.42, 0.54, 2.75, 0.26, 0.44, 0.88, THREE.NormalBlending),
-        makeFlamePlume(0.055, 0.19, 0.11, 2.0, 0.74, 0.2, 0.82, THREE.AdditiveBlending),
+        makeFlamePlume(0.11, 0.58, 0.84, 3.05, 0.0, 0.66, 0.78, THREE.NormalBlending),
+        makeFlamePlume(0.085, 0.42, 0.54, 2.68, 0.26, 0.44, 0.88, THREE.NormalBlending),
+        makeFlamePlume(0.055, 0.19, 0.11, 1.95, 0.74, 0.2, 0.82, THREE.AdditiveBlending),
     ];
     flameLayers.forEach((l) => fireGroup.add(l.mesh));
 
@@ -179,7 +175,7 @@ function createEternalFlareSystem(sparkTex) {
             rad: isAmbient ? 0.85 + Math.random() * 2.5 : 0.06 + Math.random() * 0.52,
             swirl: (Math.random() - 0.5) * 4.4,
             isAmbient,
-            y0: Math.random() * 3.6,
+            y0: Math.random() * 3.5,
         });
         const hex = isAmbient
             ? Math.random() < 0.75 ? 0x9333ea : 0xc084fc
@@ -228,7 +224,7 @@ function createEternalFlareSystem(sparkTex) {
             const m = sparkMeta[i];
             const u = (m.phase + t * m.speed) % 1.0;
             if (!m.isAmbient) {
-                const h = u * 3.9;
+                const h = u * 3.8;
                 const spread = 0.08 + Math.pow(u, 0.72) * (0.45 + m.rad);
                 const a = m.ang + u * m.swirl;
                 arr[i * 3] = Math.cos(a) * spread;
@@ -236,7 +232,7 @@ function createEternalFlareSystem(sparkTex) {
                 arr[i * 3 + 2] = Math.sin(a) * spread;
             } else {
                 const a = m.ang + t * 0.45;
-                const yOff = ((m.y0 + t * 0.9) % 4.4) - 2.4;
+                const yOff = ((m.y0 + t * 0.9) % 4.3) - 2.3;
                 arr[i * 3] = Math.cos(a) * m.rad;
                 arr[i * 3 + 1] = yOff;
                 arr[i * 3 + 2] = Math.sin(a) * m.rad * 0.5 - 0.5;
@@ -251,9 +247,6 @@ function createEternalFlareSystem(sparkTex) {
 export function initDragon3D() {
     const stageWrap = document.getElementById('dragon-3d-wrap');
     const canvas = document.getElementById('dragon-3d-canvas');
-    const trigger = document.querySelector('.dragon-3d-trigger');
-    const bubble = document.getElementById('dragon-bubble');
-    const bubbleText = bubble?.querySelector('.dragon-bubble-text');
 
     if (!stageWrap || !canvas) return;
 
@@ -276,9 +269,9 @@ export function initDragon3D() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 120);
-    camera.position.set(0, 0.55, 13.8);
+    camera.position.set(0, 0.85, 14.4);
 
-    // Rich studio + heroic purple rim lighting (matching Eternal Flare viewer!)
+    // Rich studio + heroic purple rim lighting (matching Eternal Flare viewer)
     scene.add(new THREE.AmbientLight(0xf3eeff, 1.38));
     scene.add(new THREE.HemisphereLight(0xeadfff, 0x3b3450, 0.98));
 
@@ -294,8 +287,6 @@ export function initDragon3D() {
     const sparkTex = createSoftSparkTexture();
     const eternalFlare = createEternalFlareSystem(sparkTex);
 
-    // Master orbiting rig containing both the flying pose (purple_dragon.glb)
-    // and the Eternal Flare Roar pose (dragon_roar_purple.glb)
     const dragonRig = new THREE.Group();
     scene.add(dragonRig);
 
@@ -366,7 +357,7 @@ export function initDragon3D() {
         roarReady = true;
     });
 
-    // Floating 3D violet mana particle trail orbiting softly behind the flying dragon
+    // Soft purple mana particle trail orbiting behind the dragon
     const trailCount = 44;
     const trailPos = new Float32Array(trailCount * 3);
     const trailGeom = new THREE.BufferGeometry();
@@ -395,46 +386,6 @@ export function initDragon3D() {
     const ro = new ResizeObserver(syncSize);
     ro.observe(stageWrap);
 
-    const messages = [
-        'Eternal Flare guards Teknobara!',
-        'Ready to build something epic?',
-        'Spreading wings across the arch!',
-        'Need a digital product? Say hi!',
-    ];
-    let msgIdx = 0;
-    let roarTimer = 0;
-    let bubbleTimeout = null;
-    let orbitCount = 0;
-    let prevOrbitAngle = 0.24;
-
-    const triggerRoar = (cycleMessage = true) => {
-        roarTimer = 3.2;
-        if (bubble && bubbleText) {
-            if (cycleMessage) {
-                msgIdx = (msgIdx + 1) % messages.length;
-                bubbleText.textContent = messages[msgIdx];
-            }
-            bubble.classList.add('is-open');
-            clearTimeout(bubbleTimeout);
-            bubbleTimeout = window.setTimeout(() => bubble.classList.remove('is-open'), 3800);
-        }
-    };
-
-    trigger?.addEventListener('click', () => triggerRoar(true));
-    trigger?.addEventListener('mouseenter', () => {
-        roarTimer = Math.max(roarTimer, 2.0);
-        bubble?.classList.add('is-open');
-    });
-    trigger?.addEventListener('mouseleave', () => {
-        clearTimeout(bubbleTimeout);
-        bubbleTimeout = window.setTimeout(() => bubble?.classList.remove('is-open'), 950);
-    });
-
-    window.__dragon3d = {
-        triggerRoar,
-        isReady: () => stdReady && roarReady,
-    };
-
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let isVisible = true;
     if ('IntersectionObserver' in window) {
@@ -447,14 +398,26 @@ export function initDragon3D() {
         io.observe(stageWrap);
     }
 
+    // Orbit choreography:
+    // 1. Starts perched at upper-right (former dragon button spot: theta = 0)
+    // 2. Dives DOWNWARD through the BACK of the Arch portrait (theta: 0 -> PI, z < 0 -> is-behind)
+    // 3. Emerges outside bottom-left (theta = PI) & climbs BACK UP in front to upper-right (theta: PI -> 2*PI, is-front)
+    // 4. Arrives at upper-right (theta = 2*PI) -> pauses & ROARS Eternal Flare (~2.8s) -> orbits again!
+    const ORBIT_PHASE_TILT = 0.42;
+    const ROAR_DURATION = 2.8;
+    const ORBIT_SPEED = 0.74; // ~8.5s per complete downward-behind -> upward-front loop
+
     const clock = new THREE.Clock();
-    let orbitAngle = 0.24; // Start visibly perched at front-right!
+    let mode = 'orbit'; // 'orbit' | 'roar'
+    let orbitAngle = 0; // Start right at the upper-right perch!
+    let roarTimer = 0;
+    let wasRoaring = false;
+    let morphPop = 1.0;
+    let snapNextFrame = true;
     const trailHistory = [];
     const targetPos = new THREE.Vector3();
     const lookTarget = new THREE.Vector3();
     let currentLayer = 'front';
-    let wasRoaring = false;
-    let morphPop = 1.0;
 
     const setLayer = (layer) => {
         if (layer === currentLayer) return;
@@ -464,91 +427,135 @@ export function initDragon3D() {
     };
     setLayer('front');
 
+    const getOrbitParams = () => {
+        const isCompact = stageWrap.clientWidth < 500;
+        return {
+            isCompact,
+            orbitRx: isCompact ? 1.95 : 2.68,
+            orbitRy: isCompact ? 1.32 : 1.76,
+            orbitRz: isCompact ? 1.55 : 2.25,
+            yCenter: isCompact ? 0.42 : 0.42,
+        };
+    };
+
+    const evalOrbitPoint = (theta, p) => ({
+        x: Math.cos(theta) * p.orbitRx,
+        y: p.yCenter + Math.cos(theta + ORBIT_PHASE_TILT) * p.orbitRy,
+        z: -Math.sin(theta) * p.orbitRz,
+    });
+
+    const evalOrbitTangent = (theta, p) => ({
+        vx: -Math.sin(theta) * p.orbitRx,
+        vy: -Math.sin(theta + ORBIT_PHASE_TILT) * p.orbitRy,
+        vz: -Math.cos(theta) * p.orbitRz,
+    });
+
+    // Place rig immediately at start position (upper-right perch) before first frame
+    {
+        const p = getOrbitParams();
+        const startPt = evalOrbitPoint(0, p);
+        dragonRig.position.set(startPt.x, startPt.y, startPt.z);
+    }
+
+    // Verification & debug hook
+    window.__dragon3d = {
+        isReady: () => stdReady && roarReady,
+        getState: () => ({ mode, orbitAngle, layer: currentLayer }),
+        triggerRoar: () => {
+            mode = 'roar';
+            orbitAngle = 0;
+            roarTimer = ROAR_DURATION;
+            snapNextFrame = true;
+        },
+        setOrbitAngle: (angle) => {
+            mode = 'orbit';
+            roarTimer = 0;
+            orbitAngle = ((angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+            snapNextFrame = true;
+        },
+    };
+
     const animate = () => {
         window.requestAnimationFrame(animate);
         if (!isVisible || document.hidden) return;
 
         const dt = Math.min(clock.getDelta(), 0.05);
         const t = clock.elapsedTime;
+        const p = getOrbitParams();
 
-        roarTimer = Math.max(0, roarTimer - dt);
+        if (!reducedMotion) {
+            if (mode === 'roar') {
+                roarTimer -= dt;
+                if (roarTimer <= 0) {
+                    roarTimer = 0;
+                    orbitAngle = 0;
+                    mode = 'orbit';
+                }
+            } else {
+                orbitAngle += dt * ORBIT_SPEED;
+                if (orbitAngle >= Math.PI * 2) {
+                    orbitAngle = 0;
+                    mode = 'roar';
+                    roarTimer = ROAR_DURATION;
+                }
+            }
+        }
 
-        const isCompact = stageWrap.clientWidth < 500;
-        const orbitRx = isCompact ? 1.95 : 2.65;
-        const orbitRz = isCompact ? 1.55 : 2.25;
-
-        const isRoaring = roarTimer > 0 && roarReady;
+        const isRoaring = mode === 'roar' && roarReady;
         if (isRoaring !== wasRoaring) {
             wasRoaring = isRoaring;
-            morphPop = 0.84;
+            morphPop = 0.85;
         }
         morphPop = THREE.MathUtils.lerp(morphPop, 1.0, Math.min(1, dt * 10));
 
-        // Orbit around the Arch portrait: slow gracefully during Eternal Flare roar, soar smoothly otherwise!
-        const baseSpeed = reducedMotion ? 0 : isRoaring ? 0.12 : 0.72;
-        prevOrbitAngle = orbitAngle;
-        orbitAngle = (orbitAngle + dt * baseSpeed) % (Math.PI * 2);
-
-        // Automatically unleash a periodic Eternal Flare Roar once per orbit when sweeping past front-right!
-        if (prevOrbitAngle > orbitAngle) {
-            orbitCount += 1;
-        }
-        if (!reducedMotion && orbitCount > 0 && prevOrbitAngle < 0.22 && orbitAngle >= 0.22 && roarTimer <= 0) {
-            roarTimer = 2.6;
-        }
-
-        const ox = Math.cos(orbitAngle) * orbitRx;
-        const oz = Math.sin(orbitAngle) * orbitRz;
-        const oy = oz < 0
-            ? 0.9 + Math.sin(t * 2.4) * 0.12
-            : isRoaring
-                ? 0.42 + Math.sin(t * 2.6) * 0.08
-                : 0.68 * Math.cos(orbitAngle) + 0.42 + Math.sin(t * 2.6) * 0.14;
+        const pt = evalOrbitPoint(isRoaring ? 0 : orbitAngle, p);
+        const bob = isRoaring ? Math.sin(t * 2.6) * 0.06 : Math.sin(t * 3.0) * 0.1;
+        const ox = pt.x;
+        const oy = pt.y + bob;
+        const oz = isRoaring ? 0.25 : pt.z;
 
         targetPos.set(ox, oy, oz);
-        dragonRig.position.lerp(targetPos, reducedMotion ? 1 : Math.min(1, dt * 8));
+        const lerpAlpha = reducedMotion || snapNextFrame ? 1 : Math.min(1, dt * 8.5);
+        dragonRig.position.lerp(targetPos, lerpAlpha);
 
-        // Seamless depth layering: pass BEHIND the Arch portrait whenever oz < -0.15!
-        setLayer(oz < -0.15 ? 'behind' : 'front');
+        // Seamless occlusion: pass BEHIND the Arch portrait whenever oz < -0.15!
+        // Because orbitRx > portrait half-width, z=0 crossings occur cleanly outside the frame edges.
+        setLayer(!isRoaring && oz < -0.15 ? 'behind' : 'front');
 
-        // Toggle between Standar Flight (purple_dragon.glb) and Eternal Flare Roar (dragon_roar_purple.glb)
         stdGroup.visible = !isRoaring && stdReady;
         roarGroup.visible = isRoaring && roarReady;
 
-        const baseScale = isCompact ? 0.86 : 1.0;
-        stdGroup.scale.setScalar(0.5 * baseScale * morphPop);
-        roarGroup.scale.setScalar(0.42 * baseScale * morphPop);
-
-        // Flight heading vs heroic 3/4 Eternal Flare Roar orientation
-        const vx = -Math.sin(orbitAngle) * orbitRx;
-        const vz = Math.cos(orbitAngle) * orbitRz;
-        const vy = (oz < 0 ? 0.15 : -0.28) * Math.sin(orbitAngle);
+        const baseScale = p.isCompact ? 0.82 : 1.0;
+        stdGroup.scale.setScalar(0.49 * baseScale * morphPop);
+        roarGroup.scale.setScalar(0.4 * baseScale * morphPop);
 
         if (isRoaring) {
-            // Heroic front-3/4 pose so spread purple wings, muscular chest & roaring Eternal Flare flame all shine!
-            lookTarget.set(ox - 1.4, oy + 0.05, oz + 5.2);
+            // Heroic front-3/4 Eternal Flare Roar facing slightly inward-front from the upper-right perch!
+            lookTarget.set(ox - 1.65, oy - 0.1, oz + 5.2);
         } else {
-            lookTarget.set(ox + vx, oy + vy, oz + vz);
+            const vel = evalOrbitTangent(orbitAngle, p);
+            lookTarget.set(ox + vel.vx, oy + vel.vy, oz + vel.vz);
         }
 
         const prevQuat = dragonRig.quaternion.clone();
         dragonRig.lookAt(lookTarget);
         const goalQuat = dragonRig.quaternion.clone();
-        dragonRig.quaternion.copy(prevQuat).slerp(goalQuat, reducedMotion ? 1 : Math.min(1, dt * 5.5));
+        dragonRig.quaternion.copy(prevQuat).slerp(goalQuat, reducedMotion || snapNextFrame ? 1 : Math.min(1, dt * 6));
+        snapNextFrame = false;
 
-        // Natural flight banking roll into orbital turns
+        // Realistic banking roll during orbital dive & climb
         bodyTiltGroup.rotation.z = THREE.MathUtils.lerp(
             bodyTiltGroup.rotation.z,
-            isRoaring ? 0 : -0.24,
+            isRoaring ? 0 : 0.22,
             Math.min(1, dt * 4.5)
         );
         bodyTiltGroup.rotation.x = THREE.MathUtils.lerp(
             bodyTiltGroup.rotation.x,
-            isRoaring ? 0.04 : 0.12,
+            isRoaring ? 0.04 : 0.08,
             Math.min(1, dt * 4.5)
         );
 
-        // Dynamic articulated wingbeats on both GLB models' named Wing_R / Wing_L nodes!
+        // Articulated wingbeats on both GLB models
         if (isRoaring) {
             const amp = 0.085;
             if (roarWingR) {
@@ -559,10 +566,10 @@ export function initDragon3D() {
                 roarWingL.rotation.z = -Math.sin(t * 3.2) * amp;
                 roarWingL.rotation.y = -Math.cos(t * 3.2) * 0.05;
             }
-            bodyTiltGroup.position.y = Math.sin(t * 2.6) * 0.06;
+            bodyTiltGroup.position.y = Math.sin(t * 2.6) * 0.05;
         } else {
-            const flap = Math.sin(t * 6.0);
-            const flapCos = Math.cos(t * 6.0);
+            const flap = Math.sin(t * 6.2);
+            const flapCos = Math.cos(t * 6.2);
             if (stdWingR) {
                 stdWingR.rotation.z = flap * 0.28;
                 stdWingR.rotation.y = flapCos * 0.09;
@@ -571,26 +578,26 @@ export function initDragon3D() {
                 stdWingL.rotation.z = -flap * 0.28;
                 stdWingL.rotation.y = -flapCos * 0.09;
             }
-            bodyTiltGroup.position.y = -flap * 0.08;
+            bodyTiltGroup.position.y = -flap * 0.07;
         }
 
         // Volumetric Eternal Flare fire shader & 220 fiery/purple embers
         eternalFlare.update(t, isRoaring);
 
-        // Soft purple mana trail behind the orbiting dragon
+        // Soft purple mana particle trail behind orbiting dragon
         trailHistory.unshift(dragonRig.position.clone());
         if (trailHistory.length > trailCount) {
             trailHistory.pop();
         }
         const posAttr = trailGeom.getAttribute('position');
         for (let i = 0; i < trailCount; i++) {
-            const pt = trailHistory[Math.min(i, trailHistory.length - 1)] || dragonRig.position;
-            const spread = (i / trailCount) * 0.5;
+            const ptHist = trailHistory[Math.min(i, trailHistory.length - 1)] || dragonRig.position;
+            const spread = (i / trailCount) * 0.48;
             posAttr.setXYZ(
                 i,
-                pt.x + Math.sin(t * 3.2 + i * 1.7) * spread,
-                pt.y + Math.cos(t * 2.8 + i * 1.3) * spread + (i / trailCount) * 0.22,
-                pt.z + Math.sin(t * 2.5 + i * 2.1) * spread
+                ptHist.x + Math.sin(t * 3.2 + i * 1.7) * spread,
+                ptHist.y + Math.cos(t * 2.8 + i * 1.3) * spread + (i / trailCount) * 0.2,
+                ptHist.z + Math.sin(t * 2.5 + i * 2.1) * spread
             );
         }
         posAttr.needsUpdate = true;

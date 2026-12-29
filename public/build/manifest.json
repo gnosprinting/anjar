@@ -24,7 +24,7 @@
     "src": "resources/assets/dragon/purple_dragon.glb"
   },
   "resources/css/app.css": {
-    "file": "assets/app-Bl5hTSDW.css",
+    "file": "assets/app-Cbj03crl.css",
     "name": "app",
     "names": [
       "app.css"
@@ -39,7 +39,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DrW_EI8J.js",
+    "file": "assets/app-0_rCO_hu.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -48,7 +48,7 @@
     ]
   },
   "resources/js/dragon3d.js": {
-    "file": "assets/dragon3d-C-Ds4N9U.js",
+    "file": "assets/dragon3d-B4w5LAXB.js",
     "name": "dragon3d",
     "src": "resources/js/dragon3d.js",
     "isDynamicEntry": true,
