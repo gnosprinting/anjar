@@ -398,11 +398,11 @@ export function initDragon3D() {
         io.observe(stageWrap);
     }
 
-    // Orbit choreography:
-    // 1. Starts perched at upper-right (former dragon button spot: theta = 0)
-    // 2. Dives DOWNWARD through the BACK of the Arch portrait (theta: 0 -> PI, z < 0 -> is-behind)
-    // 3. Emerges outside bottom-left (theta = PI) & climbs BACK UP in front to upper-right (theta: PI -> 2*PI, is-front)
-    // 4. Arrives at upper-right (theta = 2*PI) -> pauses & ROARS Eternal Flare (~2.8s) -> orbits again!
+    // Orbit choreography (original rotation direction restored):
+    // 1. Starts perched at upper-right (former dragon button spot: theta = 0, facing forward!)
+    // 2. Swoops DOWNWARD across the lower front (theta: 0 -> PI, z > 0 -> is-front)
+    // 3. Slips BEHIND at bottom-left & climbs BACK UP behind the Arch portrait (theta: PI -> 2*PI, z < 0 -> is-behind)
+    // 4. Emerges at upper-right (theta = 2*PI) -> pauses & ROARS Eternal Flare (~2.8s) -> orbits again!
     const ORBIT_PHASE_TILT = 0.42;
     const ROAR_DURATION = 2.8;
     const ORBIT_SPEED = 0.74; // ~8.5s per complete downward-behind -> upward-front loop
@@ -441,13 +441,13 @@ export function initDragon3D() {
     const evalOrbitPoint = (theta, p) => ({
         x: Math.cos(theta) * p.orbitRx,
         y: p.yCenter + Math.cos(theta + ORBIT_PHASE_TILT) * p.orbitRy,
-        z: -Math.sin(theta) * p.orbitRz,
+        z: Math.sin(theta) * p.orbitRz,
     });
 
     const evalOrbitTangent = (theta, p) => ({
         vx: -Math.sin(theta) * p.orbitRx,
         vy: -Math.sin(theta + ORBIT_PHASE_TILT) * p.orbitRy,
-        vz: -Math.cos(theta) * p.orbitRz,
+        vz: Math.cos(theta) * p.orbitRz,
     });
 
     // Place rig immediately at start position (upper-right perch) before first frame
@@ -543,10 +543,10 @@ export function initDragon3D() {
         dragonRig.quaternion.copy(prevQuat).slerp(goalQuat, reducedMotion || snapNextFrame ? 1 : Math.min(1, dt * 6));
         snapNextFrame = false;
 
-        // Realistic banking roll during orbital dive & climb
+        // Realistic banking roll inward during orbital turns
         bodyTiltGroup.rotation.z = THREE.MathUtils.lerp(
             bodyTiltGroup.rotation.z,
-            isRoaring ? 0 : 0.22,
+            isRoaring ? 0 : -0.22,
             Math.min(1, dt * 4.5)
         );
         bodyTiltGroup.rotation.x = THREE.MathUtils.lerp(
